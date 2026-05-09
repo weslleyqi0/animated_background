@@ -10,11 +10,11 @@ class ParticlesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.red.withValues(alpha: 0.9)
+      ..color = Colors.indigo.withValues(alpha: 0.9)
       ..style = PaintingStyle.fill;
     final random = Random(42);
 
-    for (var i = 0; i < 300; i++) {
+    for (var i = 0; i < 400; i++) {
       final baseX = random.nextDouble() * size.width;
       final baseY = random.nextDouble() * size.height;
 

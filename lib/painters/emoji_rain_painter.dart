@@ -17,7 +17,7 @@ class EmojiRainPainter extends CustomPainter {
     );
     textPainter.layout();
 
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 30; i++) {
       final baseX = random.nextDouble() * size.width;
 
       final interval = size.height + 50;
@@ -34,7 +34,14 @@ class EmojiRainPainter extends CustomPainter {
       final swayOffset = sin(progress * 2 * pi * swaySpeed + phaseX) * 20;
       final x = baseX + swayOffset;
 
-      textPainter.paint(canvas, Offset(x, y));
+      // Scale between 0.6x and 2.2x
+      final scale = random.nextDouble() * 1.2 + 0.5;
+
+      canvas.save();
+      canvas.translate(x, y);
+      canvas.scale(scale);
+      textPainter.paint(canvas, Offset.zero);
+      canvas.restore();
     }
   }
 

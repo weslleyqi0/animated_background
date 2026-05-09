@@ -1,34 +1,29 @@
 import 'package:animated_background/enums/background_type.dart';
 import 'package:animated_background/widgets/animated_background.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:animated_background/providers/background_provider.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final backgroundState = ref.watch(backgroundProvider);
+    final notifier = ref.read(backgroundProvider.notifier);
 
-class _HomePageState extends State<HomePage> {
-  bool isAnimating = true;
-  BackgroundType currentType = BackgroundType.bubbles;
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       body: AnimatedBackground(
-        type: currentType,
+        type: backgroundState.type,
         emoji: '😍',
-        startStopAnimation: isAnimating,
+        startStopAnimation: backgroundState.isAnimating,
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               GestureDetector(
                 onTap: () {
-                  setState(() {
-                    isAnimating = !isAnimating;
-                  });
+                  notifier.toggleAnimation();
                 },
                 child: Text(
                   'Animated Background 🚀',
@@ -37,7 +32,7 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(height: 32),
               DropdownButton<BackgroundType>(
-                value: currentType,
+                value: backgroundState.type,
                 items: BackgroundType.values.map((type) {
                   return DropdownMenuItem(
                     value: type,
@@ -46,10 +41,7 @@ class _HomePageState extends State<HomePage> {
                 }).toList(),
                 onChanged: (newType) {
                   if (newType != null) {
-                    setState(() {
-                      currentType = newType;
-                      isAnimating = true; // Ensure it plays when changed
-                    });
+                    notifier.setType(newType);
                   }
                 },
               ),
@@ -60,3 +52,4 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
