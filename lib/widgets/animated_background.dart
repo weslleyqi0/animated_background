@@ -1,7 +1,6 @@
 import 'package:animated_background/enums/background_type.dart';
 import 'package:animated_background/painters/bubbble_painter.dart';
 import 'package:animated_background/painters/particles_painter.dart';
-import 'package:animated_background/painters/wave_painter.dart';
 import 'package:animated_background/painters/emoji_rain_painter.dart';
 import 'package:flutter/material.dart';
 
@@ -42,7 +41,15 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
   @override
   void didUpdateWidget(AnimatedBackground oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.startStopAnimation != oldWidget.startStopAnimation) {
+
+    if (widget.type != oldWidget.type) {
+      if (widget.startStopAnimation == true) {
+        _controller.forward(from: 0.0);
+        _controller.repeat();
+      } else {
+        _controller.value = 0.0;
+      }
+    } else if (widget.startStopAnimation != oldWidget.startStopAnimation) {
       if (widget.startStopAnimation == true) {
         _controller.repeat();
       } else {
@@ -70,10 +77,6 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
               return switch (widget.type) {
                 BackgroundType.bubbles => CustomPaint(
                   painter: BubbblePainter(_controller.value),
-                  size: Size.infinite,
-                ),
-                BackgroundType.waves => CustomPaint(
-                  painter: WavePainter(_controller.value),
                   size: Size.infinite,
                 ),
                 BackgroundType.particles => CustomPaint(

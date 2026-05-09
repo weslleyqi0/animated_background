@@ -1,6 +1,1 @@
-enum BackgroundType {
-  bubbles,
-  waves,
-  particles,
-  emojiRain,
-}
+enum BackgroundType { bubbles, particles, emojiRain }

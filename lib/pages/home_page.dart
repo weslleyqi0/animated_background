@@ -11,25 +11,49 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   bool isAnimating = true;
+  BackgroundType currentType = BackgroundType.bubbles;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: AnimatedBackground(
-        type: BackgroundType.bubbles,
+        type: currentType,
         emoji: '😍',
         startStopAnimation: isAnimating,
         child: Center(
-          child: GestureDetector(
-            onTap: () {
-              setState(() {
-                isAnimating = !isAnimating;
-              });
-            },
-            child: Text(
-              'Animated Background 🚀',
-              style: TextStyle(fontSize: 24),
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    isAnimating = !isAnimating;
+                  });
+                },
+                child: Text(
+                  'Animated Background 🚀',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),
+              ),
+              const SizedBox(height: 32),
+              DropdownButton<BackgroundType>(
+                value: currentType,
+                items: BackgroundType.values.map((type) {
+                  return DropdownMenuItem(
+                    value: type,
+                    child: Text(type.name.toUpperCase()),
+                  );
+                }).toList(),
+                onChanged: (newType) {
+                  if (newType != null) {
+                    setState(() {
+                      currentType = newType;
+                      isAnimating = true; // Ensure it plays when changed
+                    });
+                  }
+                },
+              ),
+            ],
           ),
         ),
       ),
